@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Chronicle trains dual-brain voice agents to keep talking while tasks run in the background. Explore the data, training loop and WavAgentBench results across 1,007 cases.">
+  <title>Chronicle · Real-Time Dual-Brain Voice Agents</title>
+  <link rel="icon" href="static/images/mark.svg">
+  <link rel="stylesheet" href="static/css/style.css">
+  <link rel="stylesheet" href="static/css/system.css">
+  <link rel="stylesheet" href="static/css/paper.css">
+  <script src="static/js/scores.js" defer></script>
+  <script src="static/js/art.js" defer></script>
+  <script src="static/js/scenes.js" defer></script>
+  <script src="static/js/player.js" defer></script>
+  <script src="static/js/overview.js" defer></script>
+  <script src="static/js/project.js" defer></script>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#top"><img width="35" height="35" src="static/images/mark.svg" alt="">Chronicle</a>
+      <div class="links" id="menu">
+        <a href="#system">Demo</a>
+        <a href="#data">Data</a>
+        <a href="#training">Training</a>
+        <a href="#overview">Benchmark</a>
+        <a href="#leaderboard">Leaderboard</a>
+      </div>
+      <div class="nav-actions">
+        <a class="paper" href="static/files/Chronicle.pdf" target="_blank" rel="noopener"><span data-icon="paper"></span>Read paper</a>
+        <button id="menubtn" aria-label="Navigation" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="title">
+      <div class="intro">
+        <h1 id="title">Chronicle</h1>
+        <p>A unified data, post-training, and evaluation framework for real&#8209;time dual&#8209;brain voice agents</p>
+        <button class="byline" data-dialog="authors" aria-haspopup="dialog">Yangzhuo Li, Yifu Chen, Shengpeng Ji <b>+11 authors</b></button>
+        <div class="hero-actions">
+          <button class="primary" data-dialog="abstract" aria-haspopup="dialog"><span data-icon="paper"></span>Abstract</button>
+          <a href="#leaderboard" class="outline"><svg class="ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M5 19v-7m7 7V4m7 15V8"/></svg>Leaderboard</a>
+        </div>
+      </div>
+      <canvas id="wave" width="1500" height="600" aria-hidden="true"></canvas>
+    </section>
+    <section id="system" class="wrap module" aria-label="Interactive system explorer">
+      <div class="bar">
+        <div class="tabs" role="tablist" aria-label="System views">
+          <button id="flow-tab" role="tab" aria-selected="true" aria-controls="panel"><span data-icon="flow"></span>Dual-brain flow</button>
+          <button id="bench-tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel"><span data-icon="layers"></span>WavAgentBench</button>
+          <button id="sim-tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel"><span data-icon="cpu"></span>Simulated back-brain</button>
+        </div>
+        <div class="controls"></div>
+      </div>
+      <div id="panel" role="tabpanel" aria-labelledby="flow-tab">
+        <div class="stage"></div>
+        <div class="steps" role="group" aria-label="Interaction steps"></div>
+        <div class="explain"></div>
+      </div>
+    </section>
+    <section class="wrap chapter" id="data" aria-labelledby="data-title">
+      <div class="section-head">
+        <span class="kicker">Data collection</span>
+        <h2 id="data-title">From a task to a conversation</h2>
+        <p>A user specification sets the goal and limits what the user knows. The simulator uses public dialogue and a read-only view of the sandbox to decide when to speak.</p>
+      </div>
+      <div class="specimen">
+        <div class="spec-nav">
+          <span>Inside the timeout example</span>
+          <div class="switch" role="group" aria-label="User event">
+            <button data-event="0" aria-pressed="true">Initial request</button>
+            <button data-event="1" aria-pressed="false">Revision</button>
+            <button data-event="2" aria-pressed="false">Permission</button>
+          </div>
+        </div>
+        <div class="spec-flow" aria-live="polite" aria-atomic="true">
+          <article><span class="spec-icon" data-role="script"></span><h3>User specification</h3><p id="spec-rule"></p></article>
+          <article><span class="spec-icon" data-role="box"></span><h3>Visible evidence</h3><p id="spec-signal"></p></article>
+          <article><span class="spec-icon" data-role="user"></span><h3>Simulated speech</h3><p id="spec-utterance"></p></article>
+        </div>
+      </div>
+      <div class="sim-caption">
+        <strong>73.85×</strong>
+        <p>A simulated back-brain responds to delegated work using task state, without running Docker. Rollout time per group drops from <b>1,533.8 s</b> to <b>20.8 s</b>.</p>
+        <a href="#simulation" data-open="2"><span data-icon="play"></span>See simulation</a>
+      </div>
+    </section>
+    <section id="training" class="wrap module" aria-labelledby="rl-title">
+      <div class="section-head">
+        <span class="kicker">Post-training</span>
+        <h2 id="rl-title">Follow one training iteration</h2>
+        <p>Online RL trains the front-brain while the back-brain stays fixed. A predicate graph scores key turns. A sibling replay tests whether correcting one delegation decision changes the outcome.</p>
+      </div>
+      <ol class="recipe" aria-label="Training stages">
+        <li><span data-icon="voice"></span><div><b>Full-duplex SFT</b><small>1.91M examples</small></div></li>
+        <li><span data-icon="flow"></span><div><b>Mixed SFT</b><small>118,721 examples</small></div></li>
+        <li><span data-icon="branch"></span><div><b>Online RL</b><small>720 groups · 4 rollouts each</small></div></li>
+      </ol>
+      <div class="rl-figure">
+        <div class="bar">
+          <div class="switch" role="group" aria-label="Counterfactual outcome">
+            <button data-rescue="1" aria-pressed="true">Rescued</button>
+            <button data-rescue="0" aria-pressed="false">Still fails</button>
+          </div>
+          <div class="controls"></div>
+        </div>
+        <div class="stage"></div>
+        <div class="steps" role="group" aria-label="Training steps"></div>
+        <div class="explain"></div>
+      </div>
+      <details class="math">
+        <summary>How rewards and advantages are computed<span data-icon="plus"></span></summary>
+        <div class="mathgrid">
+          <article><h3>Trajectory return</h3><code>R = 0.6y + Σ rₙ</code><p>The sandbox supplies a binary outcome y. Required nodes share up to 0.4 for checklist quality and user experience. This example sets both scores equal at each node.</p></article>
+          <article><h3>Two parent signals</h3><code>A<sub>term</sub> = 0.6 × 0.95<sup>K−k</sup> (y − ȳ)</code><code>A<sub>node</sub> = (rₙ − μₙ) / max(σₙ, 0.1)</code><p>Compare outcomes within a task and rewards at the same node. Even when every rollout fails, node scores can differ. The demo uses a 0.95 discount and a 0.1 standard deviation floor.</p></article>
+          <article><h3>Counterfactual credit</h3><code>A<sub>sib</sub> = 0.6 (y<sub>S</sub> − y<sub>P</sub>)</code><p>If the replay succeeds, the original error span receives −0.6. The teacher correction uses behavior cloning. Only the new policy-generated suffix gets sibling credit.</p></article>
+          <article><h3>Front-brain update</h3><code>L = Σ L<sub>c</sub> + λ<sub>BC</sub> L<sub>BC</sub></code><p>Terminal, node, sibling and independent-task losses each average their own active tokens. The correction adds a separate cloning loss. Only the front-brain is updated.</p></article>
+        </div>
+      </details>
+    </section>
+    <section id="overview" class="wrap chapter" aria-labelledby="evaluation-title">
+      <div class="section-head">
+        <span class="kicker">Evaluation</span>
+        <h2 id="evaluation-title">WavAgentBench</h2>
+        <p>Across 1,007 code and general tasks, 749 snapshots test the next decision with a fixed history. The other 258 run end to end in Docker to verify the outcome.</p>
+      </div>
+      <figure>
+        <div id="bench-figure"></div>
+        <figcaption>
+          <span>Select a scene to replay it in the demo.</span>
+          <a href="static/files/WavAgentBench.pdf" download>Download paper figure</a>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="wrap chapter" id="leaderboard" aria-labelledby="leader-title">
+      <div class="section-head">
+        <span class="kicker">WavAgentBench results</span>
+        <div class="spread">
+          <h2 id="leader-title">Leaderboard</h2>
+          <a class="download" href="static/files/WavAgentBench-results.csv" download><span data-icon="layers"></span>All scores (CSV)</a>
+        </div>
+      </div>
+      <div class="board">
+        <div class="board-tools">
+          <div role="tablist" aria-label="Compare results by" class="tabs ranking-tabs">
+            <button id="systems-tab" role="tab" aria-controls="ranking" aria-selected="true" data-board="systems"><span data-icon="layers"></span>Systems</button>
+            <button id="front-tab" role="tab" aria-controls="ranking" aria-selected="false" data-board="front" tabindex="-1"><span data-icon="voice"></span>Front-brains</button>
+            <button id="harness-tab" role="tab" aria-controls="ranking" aria-selected="false" data-board="harness" tabindex="-1"><span data-icon="flow"></span>Harnesses</button>
+          </div>
+          <div class="switch regimes" role="group" aria-label="Evaluation protocol">
+            <button data-test="single" aria-pressed="true">Single-task</button>
+            <button data-test="multi" aria-pressed="false">Multi-task</button>
+            <button data-test="snapshot" aria-pressed="false">Single-turn</button>
+          </div>
+        </div>
+        <div id="ranking" role="tabpanel" aria-labelledby="systems-tab">
+          <div class="rank-subhead">
+            <p id="scope"></p>
+            <label id="external" hidden><span class="sr">External harness</span>
+              <select id="protocol" aria-label="External harness">
+                <option value="front">Harness mean</option>
+                <option>Gander</option>
+                <option>Realtime-Venus</option>
+                <option>AmphionLive</option>
+              </select><span data-icon="down"></span>
+            </label>
+          </div>
+          <label class="rank-picker"><span>Rank by</span><span class="rank-select"><select id="rank-metric" aria-label="Ranking metric"></select><span data-icon="down"></span></span></label>
+          <div id="rank-status" class="sr" role="status"></div>
+          <div class="score-scroll" tabindex="0" role="region" aria-label="Results table">
+            <table class="scores"><caption class="sr"></caption><thead></thead><tbody></tbody></table>
+          </div>
+          <div class="board-key"><span id="key"></span><span id="case-count"></span></div>
+        </div>
+      </div>
+      <p class="finding" id="finding"></p>
+      <details class="math keynotes">
+        <summary>Metrics and comparison protocols<span data-icon="plus"></span></summary>
+        <div class="mathgrid">
+          <article><h3>End-to-end</h3><p>Completion measures task credit from native verification. Turn measures interaction quality. UX measures user experience on a 1–5 scale. Single-task scores cover 100 code and 100 general tasks.</p></article>
+          <article><h3>Single-turn</h3><p>Chat tests direct replies. Tool measures native verification, and Tool score allows partial credit. Relay tests reports from the back-brain. The two delegation scores cover one or multiple tasks.</p></article>
+          <article><h3>What stays fixed?</h3><p>All three comparisons use the same frozen back-brain. Harness means use six voice models and DeepSeek-V4.1-Flash, a text model. Four support relay. The CSV includes the two separate text references.</p></article>
+          <article><h3>How scores are ranked</h3><p>The default order uses task completion, or chat for single-turn. Select any metric to rank by it. Ties share a rank. Unreported scores are unranked. The tables preserve the precision reported in the paper.</p></article>
+        </div>
+      </details>
+    </section>
+  </main>
+  <footer class="wrap"><div><img src="static/images/mark.svg" width="26" height="26" alt="">Chronicle</div><button data-dialog="authors" aria-haspopup="dialog">Authors &amp; affiliations</button><a href="static/files/Chronicle.pdf" target="_blank" rel="noopener">Paper PDF</a><a href="#top">Back to top</a></footer>
+  <dialog id="abstract" aria-labelledby="abstract-title">
+    <form method="dialog"><button class="close" aria-label="Close"><span data-icon="plus"></span></button></form>
+    <span class="kicker">Chronicle</span><h2 id="abstract-title">Abstract</h2>
+    <p>A voice agent needs to keep talking while it works. Chronicle uses a real-time front-brain to handle dialogue while a back-brain works on longer tasks. A harness connects the two as requests and results change.</p>
+    <p><b>Data.</b> An agentic user simulator reacts to public dialogue and visible progress in live sandboxes. A simulated back-brain provides a faster alternative for training.</p>
+    <p><b>Training.</b> After supervised fine-tuning, online RL scores key decisions and replays the first coordination error in a failed run to test its effect.</p>
+    <p><b>Evaluation.</b> WavAgentBench isolates front-brains, harnesses and complete systems across 1,007 cases. Chronicle raises Gander’s single-task completion score from <strong>38.5% to 54.7%</strong> on its native harness.</p>
+    <a href="static/files/Chronicle.pdf#page=1" target="_blank" rel="noopener">Full abstract in the paper</a>
+  </dialog>
+  <dialog id="authors" aria-labelledby="author-title">
+    <form method="dialog"><button class="close" aria-label="Close"><span data-icon="plus"></span></button></form>
+    <span class="kicker">Chronicle</span><h2 id="author-title">Authors</h2>
+    <p class="full-authors">Yangzhuo Li<sup>1</sup>, Yifu Chen<sup>2*</sup>, Shengpeng Ji<sup>2</sup>, Changhao Pan<sup>2</sup>, Shangyue Jia<sup>3</sup>, Jingyu Lu<sup>2</sup>, Tianle Liang<sup>2</sup>, Wenrui Liu<sup>2</sup>, Haorong Ying<sup>1</sup>, Fei Liu<sup>1</sup>, ChengHong Pan<sup>1</sup>, Liumeng Xue<sup>3</sup>, Lin Li<sup>1*</sup>, Qingyang Hong<sup>1*</sup></p>
+    <p class="institutes"><sup>1</sup> Xiamen University<br><sup>2</sup> Zhejiang University<br><sup>3</sup> Nanjing University</p>
+    <p>* Corresponding authors</p>
+  </dialog>
+</body>
+</html>

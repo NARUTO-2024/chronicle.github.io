@@ -1,0 +1,40 @@
+Comparison,Setting,Entry,Chat (%),Tool verification (%),Tool completion (%),Relay (%),Single delegation (%),Multi delegation (%),Single completion (%),Code (%),General (%),Single turn quality (%),Single UX (1-5),Multi completion (%),Multi turn quality (%),Multi UX (1-5)
+systems,Native,Qwen-Audio-3.1-Live,79.5,31.1,25.9,,60.7,67.4,62.1,57.0,67.2,74.6,3.35,20.7,69.7,3.49
+systems,Native,GPT-Live-1,76.0,,,,64.2,77.1,61.3,54.0,68.7,74.8,3.43,29.3,71.8,3.51
+systems,Native,Chronicle-Gander (RL),77.5,30.0,19.3,85.5,68.9,55.5,54.7,66.0,43.3,66.6,3.72,12.1,64.6,3.79
+systems,Native,AmphionLive,66.5,24.4,28.5,15.5,64.8,47.5,48.7,46.0,51.4,54.5,3.34,8.6,46.6,2.74
+systems,Native,MOSS-Live-1.1,77.0,33.3,27.8,,40.3,25.0,41.9,50.0,33.8,49.2,3.92,10.3,48.0,4.04
+systems,Native,Realtime-Venus (Base),52.0,23.3,19.6,20.0,22.6,13.1,41.9,58.0,25.7,31.9,2.41,0.0,25.6,2.6
+systems,Native,Gander (Base),80.0,14.4,3.7,45.5,30.2,7.6,38.5,38.0,39.1,18.9,2.38,6.9,52.3,2.72
+front,2 harnesses,Chronicle-Gander (RL),77.3,37.2,30.2,76.3,63.3,37.1,54.9,64.5,45.2,55.1,3.67,8.7,51.7,3.51
+front,3 harnesses,GPT-Realtime-2.1,88.5,52.2,52.6,44.8,74.9,74.9,54.3,55.3,53.2,67.8,3.66,19.5,70.9,3.45
+front,3 harnesses,Qwen3.8-Omni-Flash-Realtime,87.3,37.4,29.4,23.0,52.3,33.3,53.7,54.7,52.7,49.7,3.54,6.9,53.0,3.55
+front,3 harnesses,Qwen-Audio-3.1-Live,73.5,38.1,33.6,,54.9,53.7,52.9,52.0,53.7,64.7,3.0,15.5,51.1,3.34
+front,3 harnesses,Gemini-3.8-Live,82.2,29.3,22.0,26.0,42.8,49.3,51.7,51.0,52.4,48.9,3.04,7.0,47.5,3.32
+front,3 harnesses,Doubao-Seed-Realtime-1.0,83.0,43.7,37.7,,54.6,49.3,49.4,50.0,48.8,57.0,3.89,14.4,48.3,4.04
+front,3 harnesses,MOSS-Live-1.1,82.5,33.0,24.8,,40.8,28.1,48.5,60.0,37.0,39.1,3.8,16.1,39.1,3.71
+harness,7 shared models (4 for relay),Realtime-Venus,87.6,36.2,29.9,40.6,52.6,45.0,58.5,,,63.1,3.72,11.8,54.8,3.65
+harness,7 shared models (4 for relay),AmphionLive,84.9,42.1,37.4,37.8,55.8,50.4,51.0,,,58.2,3.63,11.3,51.4,3.66
+harness,7 shared models (4 for relay),Gander,81.3,41.0,38.3,45.4,59.3,53.4,49.4,,,54.6,3.5,22.7,63.7,3.72
+reference,Text reference,Qwen3.8-Max (Direct Back-Brain),,57.8,56.3,,,,78.0,70.0,86.1,,2.95,32.8,,3.06
+reference,Text reference,DeepSeek-V4.1-Flash,95.2,44.4,46.3,71.2,70.9,58.8,60.4,60.7,60.0,83.4,4.37,27.6,86.5,4.31
+per-harness,Gander,Chronicle-Gander (RL),77.5,30.0,19.3,85.5,68.9,55.5,54.7,66.0,43.3,66.6,3.72,12.1,64.6,3.79
+per-harness,Gander,Qwen-Audio-3.1-Live,54.0,32.2,33.0,,54.8,54.2,51.8,52.0,51.6,56.7,2.69,22.9,57.5,3.18
+per-harness,Gander,Qwen3.8-Omni-Flash-Realtime,86.0,44.4,38.1,26.0,59.9,41.9,50.7,56.0,45.4,53.2,3.45,19.0,66.2,3.71
+per-harness,Gander,Doubao-Seed-Realtime-1.0,83.5,37.8,36.7,,72.2,72.0,48.5,55.0,41.9,57.4,3.71,25.9,63.6,4.34
+per-harness,Gander,Gemini-3.8-Live,80.5,28.9,17.4,33.0,32.9,38.6,47.6,58.0,37.2,38.8,3.09,10.2,53.7,3.28
+per-harness,Gander,GPT-Realtime-2.1,86.5,61.1,67.0,47.5,70.2,61.0,46.1,55.0,37.2,54.9,3.45,25.9,73.8,3.53
+per-harness,Gander,MOSS-Live-1.1,84.0,34.4,25.9,,46.1,37.3,43.7,56.0,31.4,40.4,3.8,24.1,41.9,3.68
+per-harness,Realtime-Venus,GPT-Realtime-2.1,91.0,42.2,37.8,49.0,77.6,85.6,63.4,59.0,67.7,81.0,3.98,17.2,72.2,3.53
+per-harness,Realtime-Venus,Qwen3.8-Omni-Flash-Realtime,88.0,30.0,22.2,20.0,49.1,35.2,58.7,57.0,60.4,48.7,3.57,0.0,48.1,3.52
+per-harness,Realtime-Venus,Gemini-3.8-Live,85.0,20.0,17.4,18.5,41.8,43.2,58.2,51.0,65.4,57.8,3.3,8.4,47.2,3.25
+per-harness,Realtime-Venus,Qwen-Audio-3.1-Live,85.0,48.9,38.9,,46.2,48.7,57.4,50.0,64.8,60.2,2.83,14.3,50.2,3.03
+per-harness,Realtime-Venus,Doubao-Seed-Realtime-1.0,81.0,46.7,34.1,,48.7,39.0,55.6,48.0,63.2,68.0,3.85,10.3,43.7,3.97
+per-harness,Realtime-Venus,Chronicle-Gander (RL),77.0,44.4,41.1,67.0,57.8,18.6,55.0,63.0,47.0,43.6,3.62,5.2,38.8,3.23
+per-harness,Realtime-Venus,MOSS-Live-1.1,85.0,30.0,20.4,,32.1,12.7,51.4,68.0,34.8,39.4,4.0,10.3,34.1,3.87
+per-harness,AmphionLive,GPT-Realtime-2.1,88.0,53.3,53.0,38.0,76.9,78.0,53.3,52.0,54.7,67.4,3.56,15.5,66.6,3.3
+per-harness,AmphionLive,Qwen3.8-Omni-Flash-Realtime,88.0,37.8,27.8,23.0,48.1,22.9,51.7,51.0,52.3,47.1,3.61,1.7,44.8,3.42
+per-harness,AmphionLive,MOSS-Live-1.1,78.5,34.4,28.1,,44.3,34.3,50.3,56.0,44.7,37.4,3.61,13.8,41.2,3.59
+per-harness,AmphionLive,Qwen-Audio-3.1-Live,81.5,33.3,28.9,,63.7,58.1,49.4,54.0,44.8,77.1,3.47,9.4,45.7,3.8
+per-harness,AmphionLive,Gemini-3.8-Live,81.0,38.9,31.1,26.5,53.6,66.1,49.3,44.0,54.6,50.2,2.74,2.4,41.6,3.44
+per-harness,AmphionLive,Doubao-Seed-Realtime-1.0,84.5,46.7,42.2,,42.8,36.9,44.1,47.0,41.2,45.6,4.1,6.9,37.7,3.81

@@ -6,8 +6,8 @@ body:has(dialog[open]){overflow:hidden}
 nav.wrap{height:72px}
 .nav-actions,.hero-actions,.hero-actions a,.hero-actions button,.spread,.download,.spec-nav,.sim-caption,.sim-caption a,.recipe,.recipe li,.board-tools,.rank-subhead,.board-key{display:flex;align-items:center}
 .nav-actions{gap:13px}
-.nav-actions .paper{background:var(--ink);color:white;font-size:.9rem;font-weight:600;border-radius:9px;padding:10px 16px;gap:8px}
-.nav-actions .paper:hover{background:#314773}
+.nav-actions .repo-link{display:flex;align-items:center;background:var(--ink);color:white;font-size:.9rem;font-weight:600;border-radius:9px;padding:10px 16px;gap:8px}
+.nav-actions .repo-link:hover{background:#314773}
 #menubtn{display:none}
 .hero{min-height:360px;padding:55px 0 48px}
 .hero .intro{width:53%;max-width:575px}
@@ -152,7 +152,7 @@ footer{margin-top:40px}
  .links{gap:16px;font-size:.89rem}
  .spec-flow{padding:20px 23px 25px;gap:4%}
  .spec-flow article:not(:last-child):after{right:-9%}
- .nav-actions .paper{font-size:.87rem;padding:8px 12px}
+ .nav-actions .repo-link{font-size:.87rem;padding:8px 12px}
 }
 @media(max-width:780px){
  .hero .intro{width:57%}

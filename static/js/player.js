@@ -350,7 +350,6 @@ function selectView(i,fromMenu=false){
   if(i===0){
     system.explain.innerHTML='<div><span class="eyebrow">Dual-brain interaction</span><h3>One conversation, three routes</h3></div><p>The front-brain answers questions and sets a reminder locally. It delegates the fix, passes on revisions and relays the user’s approval. The back-brain returns the test results.</p>';
     system.buttons.forEach((b,j)=>b.setAttribute("aria-label","Event "+(j+1)+" · "+caseMessages[j].words));
-    system.steps.insertAdjacentHTML('beforeend','<a class="case-link" href="static/files/Chronicle.pdf#page=2" target="_blank" rel="noopener">Figure 1 in paper</a>');
   }
   if(i===1){
     system.buttons.forEach((b,j)=>{

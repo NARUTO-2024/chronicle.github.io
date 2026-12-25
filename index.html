@@ -9,11 +9,11 @@
   <link rel="icon" href="static/images/mark.svg">
   <link rel="stylesheet" href="static/css/style.css">
   <link rel="stylesheet" href="static/css/system.css">
-  <link rel="stylesheet" href="static/css/paper.css">
+  <link rel="stylesheet" href="static/css/paper.css?v=github">
   <script src="static/js/scores.js" defer></script>
   <script src="static/js/art.js" defer></script>
   <script src="static/js/scenes.js" defer></script>
-  <script src="static/js/player.js" defer></script>
+  <script src="static/js/player.js?v=github" defer></script>
   <script src="static/js/overview.js" defer></script>
   <script src="static/js/project.js" defer></script>
 </head>
@@ -29,7 +29,7 @@
         <a href="#leaderboard">Leaderboard</a>
       </div>
       <div class="nav-actions">
-        <a class="paper" href="static/files/Chronicle.pdf" target="_blank" rel="noopener"><span data-icon="paper"></span>Read paper</a>
+        <a class="repo-link" href="https://github.com/NARUTO-2024/Chronicle" target="_blank" rel="noopener" aria-label="Chronicle code on GitHub"><span data-icon="branch"></span>GitHub</a>
         <button id="menubtn" aria-label="Navigation" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
       </div>
     </nav>
@@ -132,7 +132,7 @@
         <div id="bench-figure"></div>
         <figcaption>
           <span>Select a scene to replay it in the demo.</span>
-          <a href="static/files/WavAgentBench.pdf" download>Download paper figure</a>
+          <a href="static/files/WavAgentBench.pdf" download>Download benchmark figure</a>
         </figcaption>
       </figure>
     </section>
@@ -189,7 +189,7 @@
       </details>
     </section>
   </main>
-  <footer class="wrap"><div><img src="static/images/mark.svg" width="26" height="26" alt="">Chronicle</div><button data-dialog="authors" aria-haspopup="dialog">Authors &amp; affiliations</button><a href="static/files/Chronicle.pdf" target="_blank" rel="noopener">Paper PDF</a><a href="#top">Back to top</a></footer>
+  <footer class="wrap"><div><img src="static/images/mark.svg" width="26" height="26" alt="">Chronicle</div><button data-dialog="authors" aria-haspopup="dialog">Authors &amp; affiliations</button><a href="https://github.com/NARUTO-2024/Chronicle" target="_blank" rel="noopener">Code on GitHub</a><a href="#top">Back to top</a></footer>
   <dialog id="abstract" aria-labelledby="abstract-title">
     <form method="dialog"><button class="close" aria-label="Close"><span data-icon="plus"></span></button></form>
     <span class="kicker">Chronicle</span><h2 id="abstract-title">Abstract</h2>
@@ -197,7 +197,6 @@
     <p><b>Data.</b> An agentic user simulator reacts to public dialogue and visible progress in live sandboxes. A simulated back-brain provides a faster alternative for training.</p>
     <p><b>Training.</b> After supervised fine-tuning, online RL scores key decisions and replays the first coordination error in a failed run to test its effect.</p>
     <p><b>Evaluation.</b> WavAgentBench isolates front-brains, harnesses and complete systems across 1,007 cases. Chronicle raises Gander’s single-task completion score from <strong>38.5% to 54.7%</strong> on its native harness.</p>
-    <a href="static/files/Chronicle.pdf#page=1" target="_blank" rel="noopener">Full abstract in the paper</a>
   </dialog>
   <dialog id="authors" aria-labelledby="author-title">
     <form method="dialog"><button class="close" aria-label="Close"><span data-icon="plus"></span></button></form>

@@ -13,7 +13,8 @@ nav.wrap{height:72px}
 .hero .intro{width:53%;max-width:575px}
 .hero p{font-size:clamp(1.22rem,1.73vw,1.53rem);line-height:1.32;letter-spacing:-.028em;text-wrap:balance;max-width:540px}
 .hero #wave{right:-5%;width:60%;top:49%}
-.byline{font-size:.9625rem;font-weight:485;color:#51627e;letter-spacing:-.005em;margin-top:17px;line-height:1.85}
+.byline{font-size:.9625rem;font-weight:485;color:#51627e;letter-spacing:-.005em;margin-top:17px;line-height:1.85;text-wrap:balance}
+.byline span{white-space:nowrap}
 .byline b,.download,.sim-caption a,dialog a,footer button{color:#284fd0;font-weight:620}
 .byline b{margin-left:.2em;white-space:nowrap;font-size:.925em}
 .byline:hover b,.sim-caption a:hover,.download:hover,dialog a:hover,footer button:hover{text-decoration:underline;text-underline-offset:4px}
@@ -33,9 +34,14 @@ dialog p{margin-top:14px;color:#3e5270;line-height:1.59}
 dialog b{color:var(--ink)}
 dialog strong{color:var(--blue)}
 dialog a{display:inline-block;margin-top:18px}
-.full-authors{font-size:1.12rem;line-height:1.9;color:#22365b}
+.full-authors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;margin:18px 0 0;padding:0 0 20px;list-style:none;border-bottom:1px solid var(--line);font-size:1.04rem;font-weight:550;color:#22365b}
 .institutes{line-height:1.8}
-dialog sup{color:var(--blue);font-size:.75em}
+.author-notes{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:.9rem}
+#authors sup,.byline sup{color:var(--blue);font-size:.75em;line-height:0}
+.full-authors sup,.byline sup{margin-left:2px}
+@media(max-width:600px){
+ .full-authors{grid-template-columns:repeat(2,minmax(0,1fr));font-size:clamp(.86rem,4vw,1rem);gap:10px 6px}
+}
 .chapter,#training{margin:84px auto 0}
 .kicker{display:block;font-weight:700;letter-spacing:.105em;color:var(--blue);text-transform:uppercase;margin-bottom:10px;font-size:.79rem}
 .section-head p{max-width:795px;text-wrap:pretty}

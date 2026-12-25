@@ -36,7 +36,6 @@ dialog strong{color:var(--blue)}
 dialog a{display:inline-block;margin-top:18px}
 .full-authors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;margin:18px 0 0;padding:0 0 20px;list-style:none;border-bottom:1px solid var(--line);font-size:1.04rem;font-weight:550;color:#22365b}
 .institutes{line-height:1.8}
-.author-notes{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:.9rem}
 #authors sup,.byline sup{color:var(--blue);font-size:.75em;line-height:0}
 .full-authors sup,.byline sup{margin-left:2px}
 @media(max-width:600px){
